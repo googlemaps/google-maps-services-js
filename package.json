@@ -58,9 +58,9 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^24.0.8",
-    "@typescript-eslint/eslint-plugin": "^7.0.0",
-    "@typescript-eslint/parser": "^6.7.4",
-    "eslint": "^8.51.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^8.57.1",
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-jest": "^28.5.0",
     "eslint-plugin-prettier": "^5.0.0",
