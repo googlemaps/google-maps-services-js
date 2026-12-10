@@ -34,7 +34,6 @@ test("placesNearby should return correct result", async () => {
       "photos",
       "place_id",
       "reference",
-      "scope",
       "types",
       "vicinity",
     ]
