@@ -37,11 +37,10 @@ test("reverseGeocode should return correct response using place_id", async () =>
   expect(r.data.results.length).toBeTruthy();
 });
 
-
 test("reverseGeocode should return correct response when address descriptors are enabled", async () => {
   const params = {
     latlng: {
-      lat: 28.650080,
+      lat: 28.65008,
       lng: 77.233172,
     },
     enable_address_descriptor: true,

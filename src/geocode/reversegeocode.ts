@@ -17,7 +17,11 @@
 import { AddressType, Language, LatLng, RequestParams } from "../common";
 import { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
 import { GeocodeResult, ResponseData, AddressDescriptor } from "../common";
-import { latLngToString, enableAddressDescriptorToString, serializer } from "../serialize";
+import {
+  latLngToString,
+  enableAddressDescriptorToString,
+  serializer,
+} from "../serialize";
 
 import { defaultAxiosInstance } from "../client";
 
@@ -80,10 +84,10 @@ export interface ReverseGeocodeRequest extends Partial<AxiosRequestConfig> {
      * Note: This parameter is available only for requests that include an API key or a client ID.
      */
     location_type?: ReverseGeocodingLocationType[];
-     /**
+    /**
      * Determines whether the address descriptor is returned in the response.
      */
-     enable_address_descriptor?: boolean;
+    enable_address_descriptor?: boolean;
   } & RequestParams;
 }
 
@@ -110,7 +114,7 @@ export const defaultUrl = "https://maps.googleapis.com/maps/api/geocode/json";
 export const defaultParamsSerializer = serializer(
   {
     latlng: latLngToString,
-    enable_address_descriptor: enableAddressDescriptorToString
+    enable_address_descriptor: enableAddressDescriptorToString,
   },
   defaultUrl
 );
