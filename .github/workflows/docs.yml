@@ -33,7 +33,7 @@ jobs:
     - run: touch docs/.nojekyll
     - name: GitHub Pages
       if: success()
-      uses: crazy-max/ghaction-github-pages@v1.3.0
+      uses: crazy-max/ghaction-github-pages@v1.5.3
       with:
           target_branch: gh-pages
           build_dir: docs
