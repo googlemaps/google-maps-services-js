@@ -17,6 +17,8 @@ on:
   push:
     branches:
       - master
+permissions:
+  contents: read
 jobs:
   docs:
     runs-on: ubuntu-latest
