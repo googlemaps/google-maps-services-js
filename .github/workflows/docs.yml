@@ -17,13 +17,15 @@ on:
   push:
     branches:
       - master
+permissions:
+  contents: read
 jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
     - name: Setup node
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
         node_version: 22
         cache: npm
@@ -33,7 +35,7 @@ jobs:
     - run: touch docs/.nojekyll
     - name: GitHub Pages
       if: success()
-      uses: crazy-max/ghaction-github-pages@v1.5.3
+      uses: crazy-max/ghaction-github-pages@c8d2878da7aca2e0e6ad9047f44876e2a5f73603 # v1.5.3
       with:
           target_branch: gh-pages
           build_dir: docs
