@@ -12,7 +12,7 @@
 <h1>Interface AddressGeometry</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">AddressGeometry</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#bounds">bounds</a><span class="tsd-signature-symbol">?:</span> <a href="LatLngBounds.html" class="tsd-signature-type tsd-kind-interface">LatLngBounds</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#location">location</a><span class="tsd-signature-symbol">:</span> <a href="LatLngLiteral.html" class="tsd-signature-type tsd-kind-interface">LatLngLiteral</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#location_type">location_type</a><span class="tsd-signature-symbol">?:</span> <a href="../enums/LocationType.html" class="tsd-signature-type tsd-kind-enum">LocationType</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#viewport">viewport</a><span class="tsd-signature-symbol">:</span> <a href="LatLngBounds.html" class="tsd-signature-type tsd-kind-interface">LatLngBounds</a><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/googlemaps/google-maps-services-js/blob/510e24b6f6c152709cffc8cb768b2001881c11e2/src/common.ts#L1482">common.ts:1482</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/googlemaps/google-maps-services-js/blob/977c5c1b3ff3f26f92a23dce1f8114ac3efa2d06/src/common.ts#L1482">common.ts:1482</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -37,21 +37,21 @@ Note that these bounds may not match the recommended viewport.
 which are technically part of the city, but probably should not be returned in the viewport.)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/googlemaps/google-maps-services-js/blob/510e24b6f6c152709cffc8cb768b2001881c11e2/src/common.ts#L1499">common.ts:1499</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/googlemaps/google-maps-services-js/blob/977c5c1b3ff3f26f92a23dce1f8114ac3efa2d06/src/common.ts#L1499">common.ts:1499</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="location"><span>location</span><a href="#location" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">location</span><span class="tsd-signature-symbol">:</span> <a href="LatLngLiteral.html" class="tsd-signature-type tsd-kind-interface">LatLngLiteral</a></div>
 <div class="tsd-comment tsd-typography"><p>contains the geocoded latitude, longitude value. For normal address lookups, this field is typically the most important.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/googlemaps/google-maps-services-js/blob/510e24b6f6c152709cffc8cb768b2001881c11e2/src/common.ts#L1484">common.ts:1484</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/googlemaps/google-maps-services-js/blob/977c5c1b3ff3f26f92a23dce1f8114ac3efa2d06/src/common.ts#L1484">common.ts:1484</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="location_type"><code class="tsd-tag">Optional</code><span>location_<wbr/>type</span><a href="#location_type" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">location_type</span><span class="tsd-signature-symbol">?:</span> <a href="../enums/LocationType.html" class="tsd-signature-type tsd-kind-enum">LocationType</a></div>
 <div class="tsd-comment tsd-typography"><p>stores additional data about the specified location.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/googlemaps/google-maps-services-js/blob/510e24b6f6c152709cffc8cb768b2001881c11e2/src/common.ts#L1486">common.ts:1486</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/googlemaps/google-maps-services-js/blob/977c5c1b3ff3f26f92a23dce1f8114ac3efa2d06/src/common.ts#L1486">common.ts:1486</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="viewport"><span>viewport</span><a href="#viewport" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">viewport</span><span class="tsd-signature-symbol">:</span> <a href="LatLngBounds.html" class="tsd-signature-type tsd-kind-interface">LatLngBounds</a></div>
@@ -60,7 +60,7 @@ defining the <code>southwest</code> and <code>northeast</code> corner of the vie
 Generally the viewport is used to frame a result when displaying it to a user.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/googlemaps/google-maps-services-js/blob/510e24b6f6c152709cffc8cb768b2001881c11e2/src/common.ts#L1492">common.ts:1492</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/googlemaps/google-maps-services-js/blob/977c5c1b3ff3f26f92a23dce1f8114ac3efa2d06/src/common.ts#L1492">common.ts:1492</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
