@@ -53,7 +53,7 @@
     "agentkeepalive": "^4.1.0",
     "axios": "^1.5.1",
     "query-string": "<11",
-    "retry-axios": "<4"
+    "retry-axios": "<5"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
