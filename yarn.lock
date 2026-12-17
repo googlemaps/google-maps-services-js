@@ -3168,10 +3168,10 @@ resolve-from@^5.0.0:
   resolved "https://registry.npmjs.org/resolve-from/-/resolve-from-5.0.0.tgz"
   integrity sha512-qYg9KP24dD5qka9J47d0aVky0N+b4fTU89LN9iDnjB5waksiC49rvMB0PrUJQGoTmH50XPiqOvAjDfaijGxYZw==
 
-retry-axios@<5:
-  version "4.0.4"
-  resolved "https://registry.yarnpkg.com/retry-axios/-/retry-axios-4.0.4.tgz#cf7db69a6871a6bbe206ce313267e7b7cc0af6a0"
-  integrity sha512-Uuo1tiQLcicwF+GfN7BpZRlzXjBWrc+PJHW5miWtbO4lUiq45Z67xZeCzh/H9TY7yoByLXxZPwOYjIK3g5k6Pw==
+retry-axios@<4:
+  version "3.2.1"
+  resolved "https://registry.npmjs.org/retry-axios/-/retry-axios-3.2.1.tgz"
+  integrity sha512-WoIVswbInbTzGPBo+s+8afMMbZHQX72hWvqdq9QeNJDC+6vXhUaoTt+/ZV+/yVmbPBCklinuq4sG0ZTzLMcQqQ==
 
 reusify@^1.0.4:
   version "1.0.4"
