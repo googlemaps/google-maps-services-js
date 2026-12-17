@@ -28,7 +28,11 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [22.x, 24.x, 26.x]
+        # Node 18 and Node 20.18 can't require() an ES module, so test:loading
+        # on them fails if a runtime dependency becomes ESM-only, as query-string
+        # 10 did in #1449. Removing them is a decision about which Node versions
+        # the library supports, not end-of-life cleanup.
+        node-version: [18.x, "20.18", 22.x, 24.x, 26.x]
 
     steps:
       - name: Checkout
