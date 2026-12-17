@@ -18,11 +18,85 @@ import { LatLng, LatLngBounds, LatLngLiteral } from "./common";
 
 import { encodePath } from "./util";
 import { createSignature } from "@googlemaps/url-signature";
-import queryString from "query-string";
-
-const qs = queryString.stringify;
 
 const separator = "|";
+
+const unsupportedQueryOptions = [
+  "encode",
+  "strict",
+  "sort",
+  "skipNull",
+  "skipEmptyString",
+];
+
+function encodeQueryComponent(value: unknown): string {
+  // encodeURIComponent converts numbers, booleans, dates and objects to
+  // strings itself.
+  return encodeURIComponent(value as string).replace(
+    /[!'()*]/g,
+    (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase()
+  );
+}
+
+/**
+ * Builds a query string with the same output as `stringify` from
+ * query-string 7.1.3 for the `separator` and `comma` array formats, so
+ * request URLs and premium plan signatures don't change. Other array
+ * formats and the options in `unsupportedQueryOptions` throw a `TypeError`
+ * instead of producing a different URL.
+ */
+function stringifyQuery(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  params: Record<string, any>,
+  queryStringOptions: object
+): string {
+  const options = queryStringOptions as Record<string, unknown>;
+
+  if (options.arrayFormat !== "separator" && options.arrayFormat !== "comma") {
+    throw new TypeError('arrayFormat must be "separator" or "comma"');
+  }
+
+  const arraySeparator =
+    options.arrayFormatSeparator === undefined
+      ? ","
+      : options.arrayFormatSeparator;
+  if (typeof arraySeparator !== "string" || arraySeparator.length !== 1) {
+    throw new TypeError("arrayFormatSeparator must be a single character");
+  }
+
+  for (const name of unsupportedQueryOptions) {
+    if (options[name] !== undefined) {
+      throw new TypeError(`The ${name} option is not supported`);
+    }
+  }
+
+  const parts: string[] = [];
+  for (const key of Object.keys(params).sort()) {
+    const value = params[key];
+    if (value === undefined) {
+      continue;
+    }
+
+    const encodedKey = encodeQueryComponent(key);
+    if (value === null) {
+      // A bare empty key would leave a stray "&", so it adds nothing.
+      if (encodedKey !== "") {
+        parts.push(encodedKey);
+      }
+    } else if (Array.isArray(value)) {
+      const items = value
+        .filter((item) => item !== undefined)
+        .map((item) => encodeQueryComponent(item === null ? "" : item));
+      if (items.length > 0) {
+        parts.push(`${encodedKey}=${items.join(arraySeparator)}`);
+      }
+    } else {
+      parts.push(`${encodedKey}=${encodeQueryComponent(value)}`);
+    }
+  }
+
+  return parts.join("&");
+}
 
 export function latLngToString(o: LatLng) {
   if (typeof o === "string") {
@@ -141,7 +215,7 @@ export function serializer(
       );
     }
 
-    return qs(serializedParams, queryStringOptions);
+    return stringifyQuery(serializedParams, queryStringOptions);
   };
 }
 
@@ -165,7 +239,10 @@ export function createPremiumPlanQueryString(
   delete serializedParams.client_id;
   delete serializedParams.client_secret;
 
-  const partialQueryString = qs(serializedParams, queryStringOptions);
+  const partialQueryString = stringifyQuery(
+    serializedParams,
+    queryStringOptions
+  );
   const unsignedUrl = `${baseUrl}?${partialQueryString}`;
   const signature = createSignature(unsignedUrl, clientSecret);
 
