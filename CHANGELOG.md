@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.4.3](https://github.com/googlemaps/google-maps-services-js/compare/v3.4.2...v3.4.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** replace query-string with an internal query serializer ([#1443](https://github.com/googlemaps/google-maps-services-js/issues/1443)) ([0dbc4e3](https://github.com/googlemaps/google-maps-services-js/commit/0dbc4e3b386060fcc47fe2825b8fb6975d5296e1))
+* remove Premium Plan params from geolocate requests ([#1441](https://github.com/googlemaps/google-maps-services-js/issues/1441)) ([13b9ceb](https://github.com/googlemaps/google-maps-services-js/commit/13b9cebd9a109aeb2e3ce221774f52e0227e5b78))
+
 ## [3.4.2](https://github.com/googlemaps/google-maps-services-js/compare/v3.4.1...v3.4.2) (2025-07-06)
 
 
