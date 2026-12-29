@@ -30,6 +30,23 @@ afterAll(() => {
   nock.enableNetConnect();
 });
 
+test("reports an invalid waypoint during serialization", async () => {
+  const client = new Client();
+  await expect(
+    client.directions({
+      params: {
+        origin: "a",
+        destination: "b",
+        key: "test",
+        // @ts-expect-error JavaScript callers can pass an extra level of nesting.
+        waypoints: [{ latLng: { lat: 1, lng: 2 } }],
+      },
+    })
+  ).rejects.toThrow(
+    "Invalid LatLng: expected a string, [lat, lng], { lat, lng }, or { latitude, longitude }"
+  );
+});
+
 test("httpadapter rejects Status.NOT_FOUND", async () => {
   nock("https://maps.googleapis.com")
     .get(
