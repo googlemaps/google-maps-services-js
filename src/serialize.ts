@@ -108,7 +108,9 @@ export function latLngToString(o: LatLng) {
   } else if ("latitude" in o && "longitude" in o) {
     o = [o.latitude, o.longitude];
   } else {
-    throw new TypeError();
+    throw new TypeError(
+      "Invalid LatLng: expected a string, [lat, lng], { lat, lng }, or { latitude, longitude }"
+    );
   }
 
   return o
